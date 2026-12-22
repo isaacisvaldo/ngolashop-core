@@ -12,6 +12,8 @@ export class SubscriptionBilling1788600000000 implements MigrationInterface {
   public async up(q: QueryRunner): Promise<void> {
     /* ------------------------------- Planos ------------------------------- */
     await q.query(`ALTER TABLE tb_plans ADD COLUMN IF NOT EXISTS slug VARCHAR(40) NULL`);
+    await q.query(`ALTER TABLE tb_plans ADD COLUMN IF NOT EXISTS price_quarterly DECIMAL(12,2) NULL`);
+    await q.query(`ALTER TABLE tb_plans ADD COLUMN IF NOT EXISTS price_annual DECIMAL(12,2) NULL`);
     await q.query(`ALTER TABLE tb_plans ADD COLUMN IF NOT EXISTS limit_highlights_per_month INTEGER NOT NULL DEFAULT 0`);
     await q.query(`ALTER TABLE tb_plans ADD COLUMN IF NOT EXISTS allows_coupons BOOLEAN NOT NULL DEFAULT false`);
     await q.query(`ALTER TABLE tb_plans ADD COLUMN IF NOT EXISTS allows_remove_branding BOOLEAN NOT NULL DEFAULT false`);
