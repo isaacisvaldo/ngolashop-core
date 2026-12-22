@@ -1,9 +1,12 @@
 {
   "moduleFileExtensions": ["js", "json", "ts"],
-  "rootDir": ".",
+  "rootDir": "..",
+  "roots": ["<rootDir>/test"],
   "testEnvironment": "node",
   "testRegex": ".e2e-spec.ts$",
   "transform": {
-    "^.+\\.(t|j)s$": "ts-jest"
-  }
+    "^.+\\.(t|j)s$": ["ts-jest", { "tsconfig": { "allowJs": true, "module": "commonjs", "moduleResolution": "node", "esModuleInterop": true, "experimentalDecorators": true, "emitDecoratorMetadata": true, "target": "ES2023", "isolatedModules": true, "baseUrl": "." }, "diagnostics": false }]
+  },
+  "transformIgnorePatterns": ["/node_modules/(?!(@nestjs/(jwt|passport)|uuid)/)"],
+  "moduleNameMapper": { "^src/(.*)$": "<rootDir>/src/$1" }
 }
